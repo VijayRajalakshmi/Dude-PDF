@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Word to PDF Converter — Free, Private, In-Browser</title>
+    <meta name="description" content="Convert Word (.docx) documents to PDF instantly in your browser. No uploads, no sign-up — your files never leave your device." />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">W→P</span>
+        <span class="brand-name">DocToPDF</span>
+      </div>
+      <span class="privacy-pill">🔒 100% in your browser — files are never uploaded</span>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Convert Word to PDF</h1>
+        <p>Drop your <strong>.docx</strong> files, preview them, and download clean PDFs in seconds.</p>
+      </section>
+
+      <!-- Drop zone -->
+      <label id="dropzone" class="dropzone" for="file-input">
+        <input id="file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden />
+        <div class="dz-icon">📄</div>
+        <div class="dz-title">Drag &amp; drop Word files here</div>
+        <div class="dz-sub">or <span class="link">browse your computer</span> · .docx · multiple files supported</div>
+      </label>
+
+      <!-- Settings -->
+      <section class="settings">
+        <div class="field">
+          <label for="page-size">Page size</label>
+          <select id="page-size">
+            <option value="a4" selected>A4</option>
+            <option value="letter">US Letter</option>
+            <option value="legal">US Legal</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="orientation">Orientation</label>
+          <select id="orientation">
+            <option value="portrait" selected>Portrait</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="margin">Margins</label>
+          <select id="margin">
+            <option value="10">Narrow (10 mm)</option>
+            <option value="18" selected>Normal (18 mm)</option>
+            <option value="25">Wide (25 mm)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- File list -->
+      <section id="file-list" class="file-list" aria-live="polite"></section>
+
+      <div id="bulk-actions" class="bulk-actions hidden">
+        <button id="convert-all" class="btn btn-primary">Convert all to PDF</button>
+        <button id="clear-all" class="btn btn-ghost">Clear list</button>
+      </div>
+
+      <!-- Preview -->
+      <section id="preview-wrap" class="preview-wrap hidden">
+        <div class="preview-head">
+          <h2 id="preview-title">Preview</h2>
+          <button id="close-preview" class="btn btn-ghost btn-sm">Close preview</button>
+        </div>
+        <div id="preview-warnings" class="warnings hidden"></div>
+        <div class="paper-stage">
+          <article id="preview" class="paper doc-content"></article>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="feature"><strong>Private</strong><span>Conversion runs locally on your device. Nothing is sent to a server.</span></div>
+        <div class="feature"><strong>Fast</strong><span>No queues or waiting — PDFs are generated instantly.</span></div>
+        <div class="feature"><strong>Keeps formatting</strong><span>Headings, bold/italic, lists, tables, links and images are preserved.</span></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Supports .docx (Word 2007+). Older .doc files: open in Word and “Save As” .docx first.
+    </footer>
+
+    <!-- Hidden render target used for PDF generation -->
+    <div id="render-host" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
